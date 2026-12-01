@@ -1,0 +1,6 @@
+# CPU tools for local scaling-law analysis and notebooks.
+# Install the official base project first; training/server extras are separate.
+numpy
+scipy
+matplotlib
+ipykernel
