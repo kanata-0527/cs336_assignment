@@ -1,0 +1,16 @@
+{
+  "tag": "final_60min_optimal",
+  "num_hidden_layers": 9,
+  "hidden_size": 576,
+  "num_attention_heads": 9,
+  "head_dim": 64,
+  "intermediate_size": 1536,
+  "train_batch_size": 64,
+  "grad_accum_steps": 2,
+  "val_batch_size": 32,
+  "n_evals": 16,
+  "total_train_tokens": 483917824,
+  "peak_lr": 0.001205,
+  "max_runtime_seconds": 4200.0,
+  "predicted_final_loss": 0.869971
+}

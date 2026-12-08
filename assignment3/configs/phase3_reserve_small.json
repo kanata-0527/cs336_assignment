@@ -1,0 +1,47 @@
+[
+  {
+    "tag": "t35_0.4M",
+    "num_hidden_layers": 2,
+    "hidden_size": 128,
+    "num_attention_heads": 2,
+    "head_dim": 64,
+    "intermediate_size": 384,
+    "train_batch_size": 64,
+    "grad_accum_steps": 1,
+    "val_batch_size": 32,
+    "n_evals": 4,
+    "total_train_tokens": 37748736,
+    "peak_lr": 5e-3,
+    "max_runtime_seconds": 45.0
+  },
+  {
+    "tag": "t35_1.3M",
+    "num_hidden_layers": 3,
+    "hidden_size": 192,
+    "num_attention_heads": 3,
+    "head_dim": 64,
+    "intermediate_size": 512,
+    "train_batch_size": 64,
+    "grad_accum_steps": 1,
+    "val_batch_size": 32,
+    "n_evals": 4,
+    "total_train_tokens": 31457280,
+    "peak_lr": 4e-3,
+    "max_runtime_seconds": 45.0
+  },
+  {
+    "tag": "t75_1.3M",
+    "num_hidden_layers": 3,
+    "hidden_size": 192,
+    "num_attention_heads": 3,
+    "head_dim": 64,
+    "intermediate_size": 512,
+    "train_batch_size": 64,
+    "grad_accum_steps": 1,
+    "val_batch_size": 32,
+    "n_evals": 4,
+    "total_train_tokens": 62914560,
+    "peak_lr": 4e-3,
+    "max_runtime_seconds": 70.0
+  }
+]
