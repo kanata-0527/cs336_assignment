@@ -1,0 +1,50 @@
+{
+  "train_bin": "/home/gxy/data/cs336_a4/outputs/tokenized/filtered_no_dedup.bin",
+  "train_bin_sha256": "3c13dea8967059c3",
+  "valid_bin": "/home/gxy/data/cs336_a4/shared-data/tokenized_paloma_c4_100_domains_validation.bin",
+  "valid_bin_sha256": "f251207286a007eb",
+  "eval_seed": 12345,
+  "train_bin_tokens": 19630322,
+  "params": 162148608,
+  "world_size": 2,
+  "train_steps": 400,
+  "tokens_per_step": 65536,
+  "best_val_loss": 5.767,
+  "final_val_loss": 5.767,
+  "final_val_ppl": 319.56,
+  "total_seconds": 172.8,
+  "eval_history": [
+    {
+      "step": 100,
+      "tokens_seen": 6553600,
+      "train_loss": 6.2442,
+      "val_loss": 6.6488,
+      "val_ppl": 771.83,
+      "elapsed_sec": 65.5
+    },
+    {
+      "step": 200,
+      "tokens_seen": 13107200,
+      "train_loss": 5.7923,
+      "val_loss": 6.0963,
+      "val_ppl": 444.22,
+      "elapsed_sec": 101.3
+    },
+    {
+      "step": 300,
+      "tokens_seen": 19660800,
+      "train_loss": 5.5247,
+      "val_loss": 5.858,
+      "val_ppl": 350.01,
+      "elapsed_sec": 137.0
+    },
+    {
+      "step": 400,
+      "tokens_seen": 26214400,
+      "train_loss": 5.1757,
+      "val_loss": 5.767,
+      "val_ppl": 319.56,
+      "elapsed_sec": 172.7
+    }
+  ]
+}

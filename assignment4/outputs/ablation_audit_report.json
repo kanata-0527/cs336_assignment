@@ -1,0 +1,45 @@
+{
+  "elapsed_seconds": 128.6,
+  "dedup_audit": {
+    "input_docs": 8004,
+    "after_line_dedup_docs": 7807,
+    "line_dedup_char_retention_ratio": 0.7709,
+    "lsh_candidate_pairs": 14,
+    "lsh_false_positive_pairs": 14,
+    "lsh_verified_dup_pairs": 0,
+    "lsh_dropped_docs": 0,
+    "final_kept_docs": 7807,
+    "sample_verified_jaccards": []
+  },
+  "token_counts": {
+    "baseline_matched": 14513556,
+    "filtered_no_dedup": 19630322,
+    "filtered_dedup_verified": 14513556
+  },
+  "paloma_13gram_overlap": {
+    "baseline_raw": {
+      "train_tokens": 83184356,
+      "val_13gram_anchors": 748609,
+      "matched_val_anchors": 84,
+      "overlap_ratio": 0.000112
+    },
+    "baseline_matched": {
+      "train_tokens": 14513556,
+      "val_13gram_anchors": 748609,
+      "matched_val_anchors": 10,
+      "overlap_ratio": 1.3e-05
+    },
+    "filtered_no_dedup": {
+      "train_tokens": 19630322,
+      "val_13gram_anchors": 748609,
+      "matched_val_anchors": 27,
+      "overlap_ratio": 3.6e-05
+    },
+    "filtered_dedup_verified": {
+      "train_tokens": 14513556,
+      "val_13gram_anchors": 748609,
+      "matched_val_anchors": 17,
+      "overlap_ratio": 2.3e-05
+    }
+  }
+}

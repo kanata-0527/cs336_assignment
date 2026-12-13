@@ -1,0 +1,21 @@
+{
+  "n_shards": 9,
+  "filter_dedup_seconds": 56.09,
+  "tokenize_seconds": 4.92,
+  "stats": {
+    "total_records": 176433,
+    "drop_non_en": 127691,
+    "kept_en": 48742,
+    "drop_quality": 34380,
+    "masked_pii": 6621,
+    "kept_pre_dedup": 8004,
+    "drop_gopher": 6245,
+    "drop_nsfw": 68,
+    "drop_toxic": 45,
+    "after_line_dedup": 7807,
+    "dropped_fuzzy_dup": 12,
+    "final_kept": 7795
+  },
+  "baseline_raw_tokens": 83184356,
+  "filtered_dedup_tokens": 14505836
+}
