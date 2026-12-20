@@ -1,0 +1,137 @@
+{
+  "defaults": {
+    "model_path": "~/data/models/OLMo-2-0425-1B",
+    "train_data": "data/gsm8k/train.jsonl",
+    "val_data": "data/gsm8k/test.jsonl",
+    "n_train_examples": 6400,
+    "n_val_examples": 1024,
+    "num_rollout_steps": 200,
+    "eval_interval": 10,
+    "log_rollouts_interval": 40,
+    "learning_rate": 1e-5,
+    "rollout_batch_size": 256,
+    "train_batch_size": 256,
+    "group_size": 8,
+    "gradient_accumulation_steps": 32,
+    "sampling_temperature": 1.0,
+    "sampling_top_p": 1.0,
+    "sampling_max_tokens": 512,
+    "max_grad_norm": 1.0,
+    "betas": [0.9, 0.95],
+    "weight_decay": 0.0,
+    "prompt_name": "r1_zero",
+    "seeds": [0, 1, 2, 3]
+  },
+  "experiments": {
+    "exp1_prompt_baseline": {
+      "type": "eval_prompting",
+      "prompts": ["question_only", "r1_zero", "r1_zero_three_shot"],
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "max_tokens": 512,
+      "seed": 0
+    },
+    "exp2_grpo_standard": {
+      "type": "train_grpo",
+      "algorithm": "grpo",
+      "prompt_name": "r1_zero",
+      "learning_rate": 1e-5,
+      "baseline": "mean",
+      "advantage_normalizer": "std",
+      "loss_normalization": "sequence",
+      "importance_reweighting_method": "none",
+      "rollout_batch_size": 256,
+      "train_batch_size": 256,
+      "gradient_accumulation_steps": 32,
+      "seeds": [0, 1, 2, 3]
+    },
+    "exp3_lr_sweep": {
+      "type": "train_grpo_sweep",
+      "base": "exp2_grpo_standard",
+      "learning_rates": [3e-6, 1e-5, 3e-5],
+      "seeds": [0, 1, 2, 3]
+    },
+    "exp4_prompt_ablation": {
+      "type": "train_grpo_sweep",
+      "base": "exp2_grpo_standard",
+      "prompts": ["question_only", "r1_zero", "r1_zero_three_shot"],
+      "seeds": [0, 1, 2, 3]
+    },
+    "exp5_on_policy_variants": {
+      "grpo": {
+        "baseline": "mean",
+        "advantage_normalizer": "std",
+        "loss_normalization": "sequence",
+        "importance_reweighting_method": "none"
+      },
+      "grpo_constant": {
+        "baseline": "mean",
+        "advantage_normalizer": "std",
+        "loss_normalization": "constant",
+        "normalization_constant": 131072,
+        "importance_reweighting_method": "none"
+      },
+      "dr_grpo": {
+        "baseline": "mean",
+        "advantage_normalizer": "none",
+        "loss_normalization": "constant",
+        "normalization_constant": 131072,
+        "importance_reweighting_method": "none"
+      },
+      "rft": {
+        "baseline": "none",
+        "advantage_normalizer": "none",
+        "loss_normalization": "constant",
+        "normalization_constant": 131072,
+        "importance_reweighting_method": "none"
+      },
+      "maxrl": {
+        "baseline": "mean",
+        "advantage_normalizer": "mean",
+        "loss_normalization": "constant",
+        "normalization_constant": 131072,
+        "importance_reweighting_method": "none"
+      }
+    },
+    "exp6_off_policy_variants": {
+      "offpolicy_naive": {
+        "baseline": "mean",
+        "advantage_normalizer": "std",
+        "loss_normalization": "sequence",
+        "importance_reweighting_method": "none",
+        "rollout_batch_size": 256,
+        "train_batch_size": 8,
+        "gradient_accumulation_steps": 1
+      },
+      "offpolicy_noclip": {
+        "baseline": "mean",
+        "advantage_normalizer": "std",
+        "loss_normalization": "sequence",
+        "importance_reweighting_method": "noclip",
+        "rollout_batch_size": 256,
+        "train_batch_size": 8,
+        "gradient_accumulation_steps": 1
+      },
+      "offpolicy_clip": {
+        "baseline": "mean",
+        "advantage_normalizer": "std",
+        "loss_normalization": "sequence",
+        "importance_reweighting_method": "grpo",
+        "cliprange": 0.2,
+        "rollout_batch_size": 256,
+        "train_batch_size": 8,
+        "gradient_accumulation_steps": 1
+      },
+      "offpolicy_gspo": {
+        "baseline": "mean",
+        "advantage_normalizer": "std",
+        "loss_normalization": "sequence",
+        "importance_reweighting_method": "gspo",
+        "cliprange": 3e-4,
+        "rollout_batch_size": 256,
+        "train_batch_size": 8,
+        "gradient_accumulation_steps": 1
+      }
+    }
+  }
+}
