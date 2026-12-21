@@ -1,0 +1,80 @@
+{
+  "question_only": {
+    "prompt_name": "question_only",
+    "num_examples": 1319,
+    "answer_accuracy": 0.003,
+    "format_reward": 0.1622,
+    "total_reward": 0.003,
+    "avg_response_tokens": 269.5,
+    "total_generated_tokens": 355476,
+    "generation_seconds": 26.07,
+    "grading_seconds": 0.35,
+    "inference_tokens_per_sec": 13633.0,
+    "categories": {
+      "correct_fmt1_ans1": {
+        "count": 4,
+        "ratio": 0.003
+      },
+      "wrong_fmt1_ans0": {
+        "count": 210,
+        "ratio": 0.1592
+      },
+      "unformatted_fmt0_ans0": {
+        "count": 1105,
+        "ratio": 0.8378
+      }
+    }
+  },
+  "r1_zero": {
+    "prompt_name": "r1_zero",
+    "num_examples": 1319,
+    "answer_accuracy": 0.0008,
+    "format_reward": 0.6285,
+    "total_reward": 0.0008,
+    "avg_response_tokens": 96.82,
+    "total_generated_tokens": 127711,
+    "generation_seconds": 12.93,
+    "grading_seconds": 2.8,
+    "inference_tokens_per_sec": 9880.1,
+    "categories": {
+      "correct_fmt1_ans1": {
+        "count": 1,
+        "ratio": 0.0008
+      },
+      "wrong_fmt1_ans0": {
+        "count": 828,
+        "ratio": 0.6277
+      },
+      "unformatted_fmt0_ans0": {
+        "count": 490,
+        "ratio": 0.3715
+      }
+    }
+  },
+  "r1_zero_three_shot": {
+    "prompt_name": "r1_zero_three_shot",
+    "num_examples": 1319,
+    "answer_accuracy": 0.1857,
+    "format_reward": 0.9477,
+    "total_reward": 0.1857,
+    "avg_response_tokens": 109.21,
+    "total_generated_tokens": 144042,
+    "generation_seconds": 16.39,
+    "grading_seconds": 2.07,
+    "inference_tokens_per_sec": 8788.5,
+    "categories": {
+      "correct_fmt1_ans1": {
+        "count": 245,
+        "ratio": 0.1857
+      },
+      "wrong_fmt1_ans0": {
+        "count": 1005,
+        "ratio": 0.7619
+      },
+      "unformatted_fmt0_ans0": {
+        "count": 69,
+        "ratio": 0.0523
+      }
+    }
+  }
+}
